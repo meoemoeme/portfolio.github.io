@@ -1,0 +1,16 @@
+name: Hello Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print greeting
+        run: echo "Hello from GitHub Actions!"
