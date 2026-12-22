@@ -1,29 +1,35 @@
 # Portfolio Console
 
-GitHub Pages 기반의 정적 프로젝트 관리 대시보드입니다.
+SolidJS + TypeScript + Vite로 만든 GitHub Pages용 프로젝트 관리 대시보드입니다.
 
-## 기능
+## 주요 기능
 - 프로젝트 추가 / 수정 / 삭제
 - GitHub 저장소, 설명, 기술 스택, 배포 방식, 배포 URL, 인프라 메모 관리
-- 배포 URL에 HTTP HEAD 요청을 보내 온라인 / 오프라인 / 확인 필요 상태 표시
+- 배포 URL의 브라우저 HTTP 요청을 통한 온라인 / 오프라인 / 확인 필요 표시
 - 검색 및 상태 필터
-- 프로젝트 데이터 JSON 내보내기 / 가져오기
+- 프로젝트 JSON 내보내기 / 가져오기
 - 반응형 레이아웃
 
-## 데이터 저장 방식
-현재 버전은 브라우저의 `localStorage`에 프로젝트 데이터를 저장합니다. 따라서 등록한 데이터는 등록한 브라우저에만 남으며, 다른 기기나 방문자와 자동 동기화되지 않습니다. JSON 내보내기/가져오기로 백업하거나 다른 브라우저로 옮길 수 있습니다.
+## 로컬 개발
+```bash
+npm install
+npm run dev
+```
 
-여러 기기에서 동일한 데이터를 관리하려면 추후 인증이 포함된 API와 데이터베이스(예: GitHub OAuth + 서버리스 API)를 연결하는 것을 권장합니다. 브라우저 코드에 GitHub Personal Access Token을 직접 넣는 방식은 보안상 사용하지 마세요.
+## 프로덕션 빌드
+```bash
+npm run build
+npm run preview
+```
 
-## 배포 상태 확인의 한계
-브라우저에서 배포 URL로 직접 요청하므로 대상 서비스가 CORS 요청을 허용하지 않으면 상태를 판별할 수 없어 '확인 필요'로 표시됩니다. 안정적인 모니터링은 서버 측 헬스체크 또는 모니터링 API를 연결해야 합니다.
+빌드 결과물은 `dist/`에 생성됩니다. Vite의 `base`는 이 저장소의 GitHub Pages 프로젝트 경로인 `/portfolio.github.io/`로 설정되어 있습니다.
 
-## Terraform 연동 확장
-현재는 상태 확인만 수행하며 인프라를 시작하거나 중지하지 않습니다. 추후 Terraform 실행을 붙일 때는 다음처럼 역할을 분리하는 것이 좋습니다.
+## GitHub Pages 배포
+`.github/workflows/dist.yml`이 `main` 브랜치 push 또는 수동 실행 시 의존성 설치, 프로덕션 빌드, `dist/` 업로드 및 Pages 배포를 수행합니다.
 
-- 웹 대시보드: 프로젝트 메타데이터와 상태 표시, 요청 전달
-- 백엔드/API: 사용자 인증 및 권한 검증, Terraform 작업 요청
-- 실행 환경: 승인된 파이프라인(GitHub Actions 등)에서 `terraform plan/apply` 수행
-- 상태 수집: 헬스체크 및 Terraform 출력값을 대시보드에 반영
+저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정하세요.
 
-Terraform 실행 권한과 시크릿은 프런트엔드에 노출하지 마세요.
+## 데이터 및 상태 확인 주의사항
+프로젝트 데이터는 현재 브라우저의 `localStorage`에 저장되며 브라우저/기기 간 자동 동기화되지 않습니다. JSON 내보내기/가져오기로 백업할 수 있습니다.
+
+상태 확인은 브라우저에서 대상 URL로 직접 요청하므로 CORS 또는 네트워크 제한으로 확인이 불가능할 수 있습니다. 이 경우 오프라인으로 단정하지 않고 ‘확인 필요’로 표시합니다. 실제 모니터링에는 서버 측 헬스체크 API가 필요합니다.
