@@ -1,12 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>내 GitHub Pages</title>
-  </head>
-  <body>
-    <h1>Hello</h1>
-    <h2>GitHub Pages!</h2>
-  </body>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Portfolio Console</title>
+  <style>
+    :root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--text:#182230;--muted:#667085;--line:#e7eaf0;--accent:#315efb;--green:#159568;--red:#d04444;--amber:#b7791f;--shadow:0 8px 30px rgba(20,32,55,.055)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .shell{max-width:1180px;margin:auto;padding:38px 28px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:52px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:15px;letter-spacing:-.3px}.brandmark{width:34px;height:34px;border-radius:10px;background:#172338;color:white;display:grid;place-items:center;font-weight:800}.topright{display:flex;gap:10px;align-items:center}.subtle{color:var(--muted);font-size:12px}.btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:9px 14px;border-radius:9px;font-weight:650;font-size:13px}.btn:hover{border-color:#c8d0df;background:#fafbfc}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:#244fe0}.btn.danger{color:var(--red)}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px}.eyebrow{text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-size:10px;font-weight:750}.hero h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1.5px;line-height:1.15;margin:9px 0 10px}.hero p{color:var(--muted);margin:0;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px 19px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:25px;font-weight:750;letter-spacing:-.7px;margin-top:5px}.stat-note{font-size:11px;color:var(--muted);margin-top:1px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.toolbar-left{display:flex;align-items:center;gap:9px;flex:1}.search{width:min(290px,100%);padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;outline:none}.search:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#9aafff;box-shadow:0 0 0 3px #315efb14}.filter{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#475467}.count{font-size:12px;color:var(--muted);white-space:nowrap}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.project{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px 20px 16px;box-shadow:var(--shadow);min-width:0}.project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.project-title{font-size:16px;font-weight:750;letter-spacing:-.3px;margin:0 0 5px;overflow-wrap:anywhere}.repo{color:var(--muted);font-size:12px;text-decoration:none;overflow-wrap:anywhere}.repo:hover{color:var(--accent)}.status{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;background:#f2f4f7;color:#667085}.dot{width:7px;height:7px;border-radius:50%;background:#98a2b3}.status.online{background:#eaf7f1;color:#08784f}.status.online .dot{background:#18a66b}.status.offline{background:#fff0f0;color:#bd3434}.status.offline .dot{background:#d04444}.status.unknown{background:#fff7e8;color:#996515}.status.unknown .dot{background:#d69b28}.description{color:#596579;font-size:13px;margin:16px 0 14px;min-height:40px;white-space:pre-wrap;overflow-wrap:anywhere}.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.tag{font-size:10px;color:#475467;background:#f3f5f8;border:1px solid #edf0f4;padding:3px 7px;border-radius:5px}.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding-top:13px}.detail-label{font-size:10px;color:#98a2b3;margin-bottom:2px}.detail-value{font-size:12px;color:#475467;overflow-wrap:anywhere}.project-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.live-link{font-size:12px;color:var(--accent);text-decoration:none;font-weight:650}.actions{display:flex;gap:6px}.iconbtn{border:1px solid var(--line);background:#fff;color:#667085;border-radius:7px;padding:5px 9px;font-size:11px}.iconbtn:hover{color:var(--text);background:#f8f9fb}.empty{grid-column:1/-1;border:1px dashed #d5dae3;border-radius:13px;padding:48px 20px;text-align:center;color:var(--muted);background:#fff}.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:5px}
+    .notice{margin-top:25px;border:1px solid #e6eaf2;background:#fbfcfe;border-radius:11px;padding:14px 16px;color:#667085;font-size:12px}.notice strong{color:#344054}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:28px;color:#98a2b3;font-size:11px}
+    dialog{border:0;border-radius:15px;padding:0;width:min(570px,calc(100% - 28px));max-height:90vh;box-shadow:0 24px 80px #10182835}dialog::backdrop{background:#17233870;backdrop-filter:blur(2px)}.modal{padding:23px 24px 21px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal h2{font-size:19px;letter-spacing:-.5px;margin:0}.close{border:0;background:transparent;font-size:22px;color:#667085}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#475467}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;outline:none;background:white;color:var(--text);font-size:13px}.field textarea{resize:vertical;min-height:76px}.help{font-size:10px;color:#98a2b3}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172338;color:#fff;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+    @media(max-width:720px){.shell{padding:24px 16px 42px}.top{margin-bottom:38px}.hero{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:22px}.projects{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.toolbar-left{width:100%}.search{flex:1;min-width:0}.toolbar>.btn{align-self:flex-end}.footer{flex-direction:column}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+    @media(max-width:390px){.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.stat-value{margin:0}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><div class="brandmark">P</div><span>PORTFOLIO <span style="color:#98a2b3;font-weight:500">/ CONSOLE</span></span></div>
+      <div class="topright"><span class="subtle">PERSONAL WORKSPACE</span><button class="btn" id="exportBtn">내보내기 ↓</button><button class="btn" id="importBtn">가져오기 ↑</button><input id="importFile" type="file" accept="application/json" hidden></div>
+    </header>
+    <section class="hero">
+      <div><div class="eyebrow">PROJECT OVERVIEW</div><h1>나의 프로젝트</h1><p>진행한 작업과 배포 상태를 한곳에서 관리합니다.</p></div>
+      <button class="btn primary" id="addBtn">＋ 프로젝트 추가</button>
+    </section>
+    <section class="stats" aria-label="프로젝트 요약">
+      <div class="stat"><div class="stat-label">전체 프로젝트</div><div class="stat-value" id="totalCount">0</div><div class="stat-note">등록된 프로젝트</div></div>
+      <div class="stat"><div class="stat-label">온라인</div><div class="stat-value" id="onlineCount">0</div><div class="stat-note">최근 상태 확인 결과</div></div>
+      <div class="stat"><div class="stat-label">오프라인</div><div class="stat-value" id="offlineCount">0</div><div class="stat-note">응답하지 않는 배포 URL</div></div>
+    </section>
+    <section>
+      <div class="toolbar">
+        <div class="toolbar-left"><input class="search" id="searchInput" type="search" placeholder="프로젝트 검색..." aria-label="프로젝트 검색"><select class="filter" id="statusFilter" aria-label="상태 필터"><option value="all">모든 상태</option><option value="online">온라인</option><option value="offline">오프라인</option><option value="unknown">확인 필요</option></select><span class="count" id="resultCount">0 projects</span></div>
+        <button class="btn" id="checkAllBtn">↻ 전체 상태 확인</button>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </section>
+    <aside class="notice"><strong>상태 표시 안내</strong> · 배포 URL에 HTTP 요청을 보내 확인합니다. 대상 서버의 CORS 정책이나 네트워크 제한으로 응답을 읽을 수 없는 경우에는 오프라인으로 단정하지 않고 ‘확인 필요’로 표시합니다. 정확한 모니터링은 추후 서버 측 헬스체크 연동을 권장합니다.</aside>
+    <footer class="footer"><span>PORTFOLIO CONSOLE · SIMPLE BY DESIGN</span><span>프로젝트 데이터는 현재 사용 중인 브라우저에 저장됩니다.</span></footer>
+  </main>
+
+  <dialog id="projectDialog">
+    <form class="modal" id="projectForm">
+      <div class="modal-head"><h2 id="dialogTitle">프로젝트 추가</h2><button type="button" class="close" id="closeDialog" aria-label="닫기">×</button></div>
+      <div class="formgrid">
+        <div class="field full"><label for="name">프로젝트 이름 *</label><input id="name" name="name" required maxlength="80" placeholder="예: 개인 포트폴리오"></div>
+        <div class="field full"><label for="repo">GitHub 저장소 URL *</label><input id="repo" name="repo" type="url" required placeholder="https://github.com/username/repository"></div>
+        <div class="field full"><label for="description">프로젝트 설명</label><textarea id="description" name="description" maxlength="600" placeholder="프로젝트의 목적과 주요 기능을 간단히 설명해주세요."></textarea></div>
+        <div class="field"><label for="deploy">배포 방식</label><input id="deploy" name="deploy" placeholder="예: GitHub Pages, AWS ECS"></div>
+        <div class="field"><label for="liveUrl">배포 URL (상태 확인용)</label><input id="liveUrl" name="liveUrl" type="url" placeholder="https://example.com"><span class="help">실제 서비스 주소를 입력하세요.</span></div>
+        <div class="field full"><label for="stack">기술 스택</label><input id="stack" name="stack" placeholder="예: React, TypeScript, Terraform"></div>
+        <div class="field full"><label for="infra">인프라 메모 (선택)</label><input id="infra" name="infra" placeholder="예: AWS ap-northeast-2 / Terraform 관리 예정"></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn" id="cancelBtn">취소</button><button class="btn primary" type="submit">저장하기</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const KEY = 'portfolio-console-projects-v1';
+  let projects = load();
+  let editingId = null;
+  const $ = id => document.getElementById(id);
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function load(){ try { const data=JSON.parse(localStorage.getItem(KEY)||'[]'); return Array.isArray(data)?data:[]; } catch { return []; } }
+  function save(){ localStorage.setItem(KEY,JSON.stringify(projects)); render(); }
+  function toast(message){ const el=$('toast'); el.textContent=message; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2400); }
+  function statusLabel(status){ return status==='online'?'온라인':status==='offline'?'오프라인':'확인 필요'; }
+  function render(){
+    $('totalCount').textContent=projects.length;
+    $('onlineCount').textContent=projects.filter(p=>p.status==='online').length;
+    $('offlineCount').textContent=projects.filter(p=>p.status==='offline').length;
+    const query=$('searchInput').value.trim().toLowerCase(), filter=$('statusFilter').value;
+    const visible=projects.filter(p=>(filter==='all'||(p.status||'unknown')===filter)&&[p.name,p.repo,p.description,p.stack,p.deploy].join(' ').toLowerCase().includes(query));
+    $('resultCount').textContent=visible.length+' projects';
+    $('projectList').innerHTML=visible.length?visible.map(p=>`
+      <article class="project">
+        <div class="project-head"><div style="min-width:0"><h2 class="project-title">${escapeHtml(p.name)}</h2><a class="repo" href="${escapeHtml(p.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.repo.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))} ↗</a></div><span class="status ${p.status||'unknown'}"><i class="dot"></i>${statusLabel(p.status||'unknown')}</span></div>
+        <p class="description">${escapeHtml(p.description||'설명이 등록되지 않았습니다.')}</p>
+        <div class="meta">${(p.stack||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>'<span class="tag">'+escapeHtml(x)+'</span>').join('')}</div>
+        <div class="details"><div><div class="detail-label">배포 방식</div><div class="detail-value">${escapeHtml(p.deploy||'미등록')}</div></div><div><div class="detail-label">인프라</div><div class="detail-value">${escapeHtml(p.infra||'미등록')}</div></div></div>
+        <div class="project-foot"><div>${p.liveUrl?'<a class="live-link" href="'+escapeHtml(p.liveUrl)+'" target="_blank" rel="noopener noreferrer">서비스 열기 ↗</a>':'<span class="subtle">배포 URL 미등록</span>'}</div><div class="actions"><button class="iconbtn" data-check="${p.id}">상태 확인</button><button class="iconbtn" data-edit="${p.id}">수정</button><button class="iconbtn" data-delete="${p.id}">삭제</button></div></div>
+      </article>`).join(''):'<div class="empty"><strong>등록된 프로젝트가 없습니다.</strong>첫 프로젝트를 추가해 포트폴리오를 관리해보세요.</div>';
+  }
+  function openForm(project){
+    editingId=project?.id||null; $('projectForm').reset(); $('dialogTitle').textContent=project?'프로젝트 수정':'프로젝트 추가';
+    ['name','repo','description','deploy','liveUrl','stack','infra'].forEach(k=>$(k).value=project?.[k]||'');
+    $('projectDialog').showModal();
+  }
+  function validUrl(value){ try{const u=new URL(value);return u.protocol==='http:'||u.protocol==='https:';}catch{return false;} }
+  async function checkProject(id){
+    const p=projects.find(x=>x.id===id); if(!p)return;
+    if(!p.liveUrl||!validUrl(p.liveUrl)){p.status='unknown';p.checkedAt=new Date().toISOString();save();toast('배포 URL을 먼저 등록해주세요.');return;}
+    p.status='checking';render();
+    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),7000);
+    try{
+      const response=await fetch(p.liveUrl,{method:'HEAD',mode:'cors',cache:'no-store',signal:controller.signal});
+      p.status=response.ok?'online':'offline';
+    }catch(error){p.status=error.name==='AbortError'?'offline':'unknown';}
+    finally{clearTimeout(timeout);p.checkedAt=new Date().toISOString();save();toast(p.status==='online'?'서비스가 정상 응답합니다.':p.status==='offline'?'서비스 응답이 없습니다.':'응답을 확인할 수 없습니다. (CORS/네트워크 확인)');}
+  }
+  $('projectList').addEventListener('click',e=>{
+    const edit=e.target.closest('[data-edit]'), del=e.target.closest('[data-delete]'), check=e.target.closest('[data-check]');
+    if(edit){const p=projects.find(x=>x.id===edit.dataset.edit);openForm(p);}
+    if(del){const p=projects.find(x=>x.id===del.dataset.delete);if(p&&confirm('“'+p.name+'” 프로젝트를 삭제할까요?')){projects=projects.filter(x=>x.id!==p.id);save();toast('프로젝트를 삭제했습니다.');}}
+    if(check)checkProject(check.dataset.check);
+  });
+  $('addBtn').onclick=()=>openForm(); $('closeDialog').onclick=$('cancelBtn').onclick=()=>$('projectDialog').close();
+  $('projectForm').addEventListener('submit',e=>{
+    e.preventDefault();const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+    if(!validUrl(data.repo)){toast('올바른 GitHub 저장소 URL을 입력해주세요.');return;}
+    if(data.liveUrl&&!validUrl(data.liveUrl)){toast('배포 URL은 http 또는 https 주소여야 합니다.');return;}
+    if(editingId){const old=projects.find(p=>p.id===editingId);Object.assign(old,data);if(old.liveUrl!==data.liveUrl)old.status='unknown';}
+    else projects.unshift({id:crypto.randomUUID(),...data,status:'unknown',checkedAt:null});
+    save();$('projectDialog').close();toast(editingId?'프로젝트를 수정했습니다.':'프로젝트를 추가했습니다.');
+  });
+  $('searchInput').oninput=render; $('statusFilter').onchange=render;
+  $('checkAllBtn').onclick=async()=>{for(const p of [...projects])await checkProject(p.id);};
+  $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(projects,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='portfolio-projects.json';a.click();URL.revokeObjectURL(url);};
+  $('importBtn').onclick=()=>$('importFile').click();
+  $('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(p=>p.name&&validUrl(p.repo)))throw new Error();if(confirm(data.length+'개 프로젝트를 가져오고 현재 목록을 교체할까요?')){projects=data.map(p=>({...p,id:p.id||crypto.randomUUID(),status:'unknown'}));save();toast('프로젝트를 가져왔습니다.');}}catch{toast('올바른 프로젝트 JSON 파일이 아닙니다.');}e.target.value='';};
+  render();
+})();
+</script>
+</body>
 </html>
