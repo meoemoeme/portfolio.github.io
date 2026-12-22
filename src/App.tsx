@@ -78,7 +78,7 @@ export default function App() {
       const data = JSON.parse(await file.text());
       if (!Array.isArray(data) || !data.every((p: Project) => p.name && validUrl(p.repo))) throw new Error("invalid");
       if (confirm(data.length + "개 프로젝트를 가져오고 현재 목록을 교체할까요?")) {
-        persist(data.map((p: Project) => ({ ...p, id: p.id || crypto.randomUUID(), status: "unknown" })));
+        persist(data.map((p: Project) => ({ ...p, id: p.id || crypto.randomUUID(), status: "unknown" as Status })));
         notify("프로젝트를 가져왔습니다.");
       }
     } catch { notify("올바른 프로젝트 JSON 파일이 아닙니다."); }
